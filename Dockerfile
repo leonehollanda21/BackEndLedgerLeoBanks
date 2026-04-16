@@ -4,7 +4,7 @@
 # =============================================
 
 # Stage 1: Build
-FROM maven:3.9.9-eclipse-temurin-21-alpine AS builder
+FROM maven:3.9.9-eclipse-temurin-21-jammy AS builder
 WORKDIR /app
 COPY pom.xml .
 # Baixa dependências antecipadamente (melhora cache de layers)
@@ -13,11 +13,11 @@ COPY src ./src
 RUN mvn clean package -DskipTests -q
 
 # Stage 2: Runtime
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
 
 # Usuário não-root por segurança
-RUN addgroup -S ledger && adduser -S ledger -G ledger
+RUN groupadd -r ledger && useradd -r -g ledger ledger
 USER ledger
 
 COPY --from=builder /app/target/*.jar ledger-service.jar

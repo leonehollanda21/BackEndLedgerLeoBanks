@@ -5,6 +5,53 @@
 
 ---
 
+## ⚡ Quick Start — Como rodar localmente
+
+### Pré-requisitos
+
+| Ferramenta | Versão |
+|---|---|
+| Java | 21 (LTS) |
+| Maven | 3.9+ |
+| Docker Desktop | qualquer versão recente |
+
+### 1. Suba a infraestrutura (PostgreSQL + Redis + RabbitMQ)
+
+```bash
+cd BackEndLedgerLeoBanks
+docker compose up -d
+```
+
+> Isso sobe automaticamente o PostgreSQL (porta 5432), Redis (6379) e RabbitMQ (5672 / painel 15672).
+
+Verifique se os containers subiram:
+
+```bash
+docker compose ps
+```
+
+### 2. Rode a aplicação Spring Boot
+
+```bash
+mvn spring-boot:run
+```
+
+A API estará disponível em **http://localhost:8081/api**  
+Swagger UI: **http://localhost:8081/api/swagger-ui.html**
+
+### 3. Parar os serviços
+
+```bash
+# Mantém os dados
+docker compose down
+
+# Apaga os volumes (reseta o banco)
+docker compose down -v
+```
+
+---
+
+
 ## 📋 Índice
 
 - [Visão Geral](#-visão-geral)

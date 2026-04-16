@@ -1,0 +1,7 @@
+target/
+.git/
+.mvn/
+*.jar
+*.war
+.idea/
+.vscode/
